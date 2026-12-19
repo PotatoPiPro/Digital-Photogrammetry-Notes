@@ -3,6 +3,11 @@
 % 中文支持
 \usepackage[UTF8]{ctex}
 
+% 字体设置
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
+
 % 数学公式
 \usepackage{amsmath,amssymb}
 
@@ -11,7 +16,41 @@
 
 % 页面设置
 \usepackage{geometry}
-\geometry{margin=2.5cm}
+\geometry{margin=2.5cm, headheight=15pt}
+
+% 页眉右对齐，页脚居中显示页码。
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small Digital Photogrammetry Notes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 笔记提纲中连续的空章节标题允许分页；有正文的标题仍与正文同页。
+\makeatletter
+\AddToHook{cmd/@startsection/before}{\@nobreakfalse}
+
+% 四级标题独占一行，便于后续补充笔记。
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus 1ex \@minus .2ex}{0.5ex}%
+  {\normalfont\normalsize\bfseries}}
+
+% 封面单独成页，标题、作者和日期整体居中。
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \thispagestyle{fancy}
+    \centering
+    \vspace*{\fill}
+    {\LARGE\bfseries\@title\par}
+    \vspace{1.5em}
+    {\large\@author\par}
+    \vspace{1em}
+    {\large\@date\par}
+    \vspace*{\fill}
+  \end{titlepage}%
+}
+\makeatother
 
 \title{Digital Photogrammetry Notes}
 \author{PotatoPi}
@@ -19,38 +58,204 @@
 
 \begin{document}
 
+% 封面和目录使用连续的罗马数字页码，正文从第 1 页开始。
+\pagenumbering{roman}
 \maketitle
 
-\section{引入}
-\subsection{关于数字摄影测量}
-\subsection{影像、采样}
+\setcounter{page}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\begin{center}
+  \large\bfseries Before
+\end{center}
+
+This Notes is intended to be a supplement to 《Digital Photogrammetry》,
+summarizing and extending the basic concepts.It is expected to be finshed before February 2027.
+For now (Dec 2026), I will complete some of the specific sections first.
+
+
+
+\section{绪论}
+
+\subsection{摄影测量的发展阶段}
+
+\subsection{数字摄影测量}
+\subsubsection{定义}
+\subsubsection{研究内容}
+\subsubsection{主要产品}
+\subsubsection{应用}
+
+
+\section{数字影像的获取与采样}
+
+\subsection{数字影像的获取}
+\subsubsection{数字影像的定义及表示方法}
+\subsubsection{数字影像的获取方法}
+\subsubsection{灰度图像、彩色图像与多光谱图像}
+
+\subsection{数字影像的采样}
+\subsubsection{采样、样点与采样间隔}
+\subsubsection{采样定理}
+\subsubsection{采样孔径与颗粒噪声}
+
+\subsection{数字影像的量化}
+\subsubsection{透过率与不透过率}
+\subsubsection{影像灰度与灰度量化}
+\subsubsection{数字图像的表示、分辨率与数据量}
+
 
 \section{重采样}
-\subsection{双线性插值}
-\subsection{双三次卷积}
-\subsection{最邻近像元法}
+
+\subsection{数字影像传感器}
+\subsubsection{数字影像传感器的种类}
+\subsubsection{数字影像传感器的优势}
+\subsubsection{ADS40数字航测相机}
+
+\subsection{数字影像立体显示}
+\subsubsection{立体显示设备}
+
+\subsection{数字影像的立体结构}
+\subsubsection{分块组织策略}
+\subsubsection{文件形式}
+
+\subsection{重采样方法}
+\subsubsection{重采样的基本概念}
+\subsubsection{双线性插值}
+\subsubsection{双三次卷积}
+\subsubsection{最邻近像元法}
+\subsubsection{三种重采样方法的比较}
+
 
 \section{特征提取}
+
+\subsection{信息量与特征}
+\subsubsection{信息量}
+\subsubsection{特征的概念与种类}
+\subsubsection{特征提取方法}
+
 \subsection{点特征提取}
+\subsubsection{点特征提取概念与点的灰度特征}
 \subsubsection{Moravec算子}
 \subsubsection{Forstner算子}
 \subsubsection{Harris算子}
+\subsubsection{点特征提取算子的比较}
 
 \subsection{线特征提取}
+\subsubsection{线特征的概念、重要性与灰度特征}
+\subsubsection{线特征提取算子的类型}
+
 \subsubsection{一阶差分算子}
+\paragraph{梯度算子}
+\paragraph{Robert's梯度算子}
+\paragraph{方向差分算子}
+\paragraph{Prewitt算子}
+\paragraph{Sobel算子}
+
 \subsubsection{二阶差分算子}
+\paragraph{方向二阶差分算子}
+\paragraph{Laplace算子}
+\paragraph{LoG算子}
+
+\subsubsection{各算子的特点}
+\subsubsection{特征分割法}
 
 \subsection{Hough变换}
+\subsubsection{Hough变换的定义}
+\subsubsection{Hough变换的性质}
+\subsubsection{Hough变换提取线特征的步骤}
 
-\section{摄影测量解析基础}
+
+\section{数字影像解析基础}
+
 \subsection{内定向}
+\subsubsection{内定向的概念}
+\subsubsection{内定向过程}
+
 \subsection{核线几何关系解析}
+\subsubsection{基于数字影像几何纠正的方法}
+\subsubsection{基于共面条件的同名核线几何关系}
+
 
 \section{影像匹配}
-\subsection{基本概念}
-\subsection{匹配算法}
+
+\subsection{影像匹配的基本概念}
+\subsubsection{影像匹配与数字影像匹配}
+\subsubsection{共轭实体与匹配实体}
+\subsubsection{相似性测度}
+\subsubsection{匹配方法与匹配策略}
+\subsubsection{匹配步骤}
+
+\subsection{影像相关原理}
+\subsubsection{相关函数}
+\subsubsection{电子相关}
+\subsubsection{光学相关}
+\subsubsection{数字相关}
+\paragraph{二维相关}
+\paragraph{一维相关}
+
+\subsection{影像相关的谱分析}
+\subsubsection{相关函数的谱分析}
+\paragraph{影像功率谱}
+\paragraph{Wiener--Khintchine定理}
+\paragraph{影像功率谱估计}
+\paragraph{相关函数的估计}
+
+\subsubsection{金字塔相关}
+\paragraph{金字塔相关的概念}
+\paragraph{金字塔的建立}
+\paragraph{模板匹配}
+
+\subsection{影像匹配算法}
+\subsubsection{相关函数}
+\subsubsection{协方差函数}
+\subsubsection{相关系数}
+\subsubsection{差平方和}
+\subsubsection{差绝对值和}
+\subsubsection{相关精度}
+
 
 \section{最小二乘影像匹配}
 
+\subsection{最小二乘影像匹配原理}
+\subsection{仅考虑辐射畸变}
+\subsection{仅考虑几何畸变}
+\subsection{单点最小二乘影像匹配}
+\subsection{匹配精度}
+\subsection{最小二乘影像匹配的特点}
+
+
+\section{特征匹配与整体匹配}
+
+\subsection{基于特征的影像匹配}
+
+\subsection{整体匹配}
+\subsubsection{多点最小二乘匹配}
+\subsubsection{松弛法}
+\subsubsection{铅垂线轨迹法}
+
+
+\section{数字地面模型的概念与数据获取}
+
+\subsection{数字地面模型的概念}
+
+\subsection{数字高程模型}
+\subsubsection{DEM的表示形式}
+\paragraph{Grid}
+\paragraph{TIN}
+\subsubsection{DEM采集方法}
+\subsubsection{DEM数据存储格式}
+\subsubsection{TIN网生成算法}
+\subsubsection{DEM内插方法}
+\subsubsection{DEM数据压缩}
+\subsubsection{DEM管理}
+
+
+\section{数字微分纠正}
+
+\subsection{数字微分纠正的概念}
+\subsection{正解法}
+\subsection{反解法}
 
 \end{document}

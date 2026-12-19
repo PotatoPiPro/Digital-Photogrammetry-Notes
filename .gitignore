@@ -1,4 +1,3 @@
-<CodeBlock language="gitignore" editable>
 # LaTeX auxiliary files
 *.aux
 *.log
@@ -15,9 +14,10 @@
 *.run.xml
 *.xdv
 
-Editor files
-.vscode/
-OS files
+# Editor files
+.vscode/*
+!.vscode/settings.json
+
+# OS files
 Thumbs.db
 .DS_Store
-</CodeBlock>
